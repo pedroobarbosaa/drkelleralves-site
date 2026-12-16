@@ -138,6 +138,7 @@ export default function Remind() {
         alt="Dr. Keller Alves, com a mão no queixo"
         ilustracao="/img/cajal-cortex-salvia.png"
         posicao="70% 30%"
+        posicaoCelular="100% 30%"
         tratamento
         acoes={
           <>

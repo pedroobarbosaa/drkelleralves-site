@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BIO_CURTA, GRUPO_SINAPSES, MARCOS, WHATS_REMIND, whats } from '../dados/site'
 import RedeNeural from './RedeNeural'
@@ -15,6 +15,7 @@ export function HeroInterno({
   acoes,
   ilustracao,
   posicao = 'center',
+  posicaoCelular,
   tratamento = false,
 }: {
   titulo: string
@@ -26,6 +27,8 @@ export function HeroInterno({
   ilustracao?: string
   /** object-position da foto (no celular ela fica no topo, acima do texto). */
   posicao?: string
+  /** object-position só no celular, quando o recorte do desktop corta o rosto. */
+  posicaoCelular?: string
   /** Tinge a foto com o sálvia e liga a rede de neurônios por cima, para casar com o resto do site. */
   tratamento?: boolean
 }) {
@@ -37,8 +40,10 @@ export function HeroInterno({
             alt={alt}
             prioridade
             sizes="(max-width: 768px) 100vw, 60vw"
-            className={`h-full w-full object-cover ${tratamento ? 'opacity-90 [filter:saturate(0.55)_contrast(1.08)]' : 'opacity-75 md:opacity-80'}`}
-            style={{ objectPosition: posicao }}
+            className={`h-full w-full object-cover md:![object-position:var(--pos)] ${tratamento ? 'opacity-90 [filter:saturate(0.55)_contrast(1.08)]' : 'opacity-75 md:opacity-80'}`}
+            style={
+              { '--pos': posicao, '--pos-cel': posicaoCelular ?? posicao, objectPosition: 'var(--pos-cel)' } as CSSProperties
+            }
           />
         {tratamento && (
           <>
